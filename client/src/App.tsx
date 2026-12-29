@@ -29,6 +29,8 @@ type ActiveSlot = {
 
 const ROLES: Role[] = ['TOP', 'JUNGLE', 'MID', 'ADC', 'SUPPORT'];
 
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
 export default function App() {
   const [series, setSeries] = useState<FearlessSeriesState | null>(null);
   const [champions, setChampions] = useState<Champion[]>([]);
@@ -50,8 +52,8 @@ export default function App() {
     async function load() {
       try {
         const [seriesRes, champsRes] = await Promise.all([
-          fetch('/api/series/sample'),
-          fetch('/api/champions'),
+          fetch(`${API_BASE}/api/series/sample`),
+          fetch(`${API_BASE}/api/champions`),
         ]);
 
         if (!seriesRes.ok || !champsRes.ok) {
